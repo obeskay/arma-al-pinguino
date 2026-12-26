@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#122043">
+<meta name="description" content="Elige una foto y enfrenta a los programas de ChatGPT, Claude y DeepSeek. Las piezas se quedan en tu dispositivo.">
+<meta property="og:image" content="https://obeskay.github.io/arma-al-pinguino/pinguino.png">
+<title>Arma al pingüino · Taquero Programador</title>
+<link rel="icon" href="pinguino.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="race.js"></script>
+</head>
+<body>
+<header><strong><img src="pinguino.png" alt="">TAQUERO<span>PROGRAMADOR</span></strong><a href="https://github.com/obeskay/arma-al-pinguino">Código en GitHub ↗</a></header>
+<main>
+<section id="studio">
+<div class="intro">
+<div class="kicker">MAQUINITAS DE IA &nbsp; / &nbsp; 01</div>
+<h1>¿Quién me arma<br><em>más rápido?</em></h1>
+<p>ChatGPT, Claude y DeepSeek escribieron un programa cada uno. Tú eliges la foto y los tres reciben las mismas piezas.</p>
+</div>
+<div class="photo">
+<canvas id="preview" width="576" height="576" aria-label="Vista previa del recorte cuadrado"></canvas>
+<button id="pick"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6"/></svg>Usar mi foto</button>
+<input type="file" hidden id="file" accept="image/jpeg,image/png,image/webp,image/avif">
+<button hidden id="reset">Volver al pingüino</button>
+</div>
+<div class="controls">
+<fieldset><legend>Piezas</legend><div class="sizes">
+<label><input type="radio" name="n" value="4">16</label>
+<label><input type="radio" name="n" value="6" checked>36</label>
+<label><input type="radio" name="n" value="8">64</label>
+<label><input type="radio" name="n" value="10">100</label>
+</div></fieldset>
+<label class="switch"><input type="checkbox" id="twist">Girar la mitad de las piezas</label>
+<button id="go" class="primary" disabled>¡Que compitan! <span>→</span></button>
+<small>Tu foto se queda en este dispositivo.</small>
+</div>
+</section>
+<section hidden id="race">
+<div class="kicker" id="round"></div><h2 id="headline" aria-live="polite">Armando…</h2>
+<div id="lanes"></div>
+<div class="actions"><button id="back">Cambiar foto o reglas</button><button class="primary" id="again" disabled>Revancha ↻</button></div>
+<small id="rule"></small>
+</section>
+<p role="status" id="status"></p>
+<details><summary>¿Cómo se decide quién gana?</summary>
+<p>Gana quien coloque más piezas en su lugar y con la orientación correcta. Si empatan, gana el menor tiempo. Si nadie acierta, no hay ganador. Puedes tocar cada resultado para verlo en grande.</p>
+<p>Corremos los tres programas por turnos en tu navegador. Cambiamos el orden de salida y medimos solo el armado. La animación repite esos tiempos a otra escala para que alcances a verlos. El dispositivo y la foto influyen en el resultado.</p>
+<p>Los programas solo pueden mover piezas. Si giras la mitad, les cambias la regla del reto original y ya no pueden completar la foto. Una zona de color uniforme puede verse bien aunque sus piezas estén intercambiadas.</p>
+<p>La primera vez se descarga el motor de Python. No se consulta a ninguna IA para jugar. Las fotos se recortan al centro, no se guardan y no se envían a un servidor.</p></details>
+</main>
+<dialog><form method="dialog"><button aria-label="Cerrar">×</button></form><h3></h3><canvas></canvas><p></p></dialog>
+</body></html>
